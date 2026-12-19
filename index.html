@@ -143,7 +143,7 @@ html.gw #gwait{display:block}
       <h2>املأ الاستمارة للطلب</h2>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
       <div class="grid">
-        <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="name" name="name" autocomplete="name" placeholder="الإسم واللقب" aria-label="الإسم واللقب"></div>
+        <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="name" name="name" autocomplete="name" placeholder="الإسم" aria-label="الإسم"></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" aria-label="رقم الهاتف"></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><select id="wilaya" name="wilaya" aria-label="الولاية"><option value="">اختر ولايتك</option></select></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6"/></svg><select id="commune" name="commune" disabled aria-label="البلدية"><option value="">اختر البلدية</option></select></div>
@@ -268,8 +268,8 @@ f.addEventListener('submit',e=>{
   const msg=$('msg');msg.textContent='';
   f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
   const tel=normTel(f.tel.value);
-  const bad=(el,tx)=>{msg.textContent=tx;el.setAttribute('aria-invalid','true');$('order').scrollIntoView({behavior:'smooth'});el.focus({preventScroll:true})};
-  if(f.name.value.trim().length<2)return bad(f.name,'اكتب الإسم واللقب');
+  const bad=(el,tx)=>{msg.textContent=tx;el.setAttribute('aria-invalid','true');$('order').scrollIntoView({behavior:'smooth',block:'start'})};
+  if(f.name.value.trim().length<2)return bad(f.name,'اكتب الإسم');
   if(!/^0[567]\d{8}$/.test(tel))return bad(f.tel,'رقم الهاتف لازم 10 أرقام ويبدا بـ 05 / 06 / 07');
   if(!wSel.value)return bad(wSel,'اختر الولاية');
   if(!cSel.value)return bad(cSel,'اختر البلدية');
