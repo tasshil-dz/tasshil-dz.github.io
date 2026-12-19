@@ -152,7 +152,7 @@ html.gw #gwait{display:block}
       <div class="deliv">
         <div class="chips">
           <label><input type="radio" name="desk" value="0" checked>🏠 التوصيل للدار</label>
-          <label><input type="radio" name="desk" value="1" id="deskOpt">🏢 للمكتب</label>
+          <label><input type="radio" name="desk" value="1" id="deskOpt">🏢 مكتب World Express</label>
         </div>
         <div class="hint" id="deskHint"></div>
       </div>
@@ -172,7 +172,7 @@ html.gw #gwait{display:block}
 <div class="done wrap" id="done" role="status">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
   <h2>بارك الله فيك</h2>
-  <p>طلبيتك وصلتنا. نتصلو بيك قريب باش نأكدو، والكتاب يوصلك لباب الدار ولا للمكتب.</p>
+  <p>طلبيتك وصلتنا. نتصلو بيك قريب باش نأكدو، والكتاب يوصلك لباب الدار ولا لمكتب World Express.</p>
   <p class="t" id="dTot"></p>
 </div>
 
@@ -214,7 +214,7 @@ function deskState(){
   const any=(COM[wSel.value]||[]).some(c=>c[1]);
   $('deskOpt').disabled=!!cSel.value&&!has;
   if($('deskOpt').disabled&&desk())f.desk.value='0';
-  $('deskHint').textContent=!wSel.value?'':cSel.value?(has?'كاين مكتب في هاذ البلدية':'ما كانش مكتب في هاذ البلدية، التوصيل للدار'):(any?'البلديات اللي فيها ✓ عندها مكتب':'ما كانش مكتب في هاذ الولاية');
+  $('deskHint').textContent=!wSel.value?'':cSel.value?(has?'كاين مكتب World Express في هاذ البلدية':'ما كانش مكتب World Express في هاذ البلدية، التوصيل للدار'):(any?'البلديات اللي فيها ✓ عندها مكتب World Express':'ما كانش مكتب World Express في هاذ الولاية');
   $('adrBox').hidden=desk();
   sum();
 }
