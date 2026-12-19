@@ -234,11 +234,12 @@ $('minus').onclick=()=>{qty=Math.max(1,qty-1);sum()};
 $('plus').onclick=()=>{qty=Math.min(CFG.maxQty,qty+1);sum()};
 try{const s=JSON.parse(localStorage.getItem('lp')||'{}');if(s.name)f.name.value=s.name;if(s.tel)f.tel.value=s.tel}catch(e){}
 
+if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
 /* gallery: swipe, arrows, thumbnails */
 const t=$('track'),th=[...$('thumbs').children],n=t.children.length,rtl=getComputedStyle(t).direction==='rtl';
 const cur=()=>Math.round(Math.abs(t.scrollLeft)/t.clientWidth);
 const show=k=>t.scrollTo({left:(rtl?-1:1)*((k+n)%n)*t.clientWidth,behavior:'smooth'});
-const mark=()=>{const k=cur();th.forEach((b,j)=>b.classList.toggle('on',j===k));const b=th[k];if(b)b.scrollIntoView({block:'nearest',inline:'nearest'})};
+const mark=()=>{const k=cur();th.forEach((b,j)=>b.classList.toggle('on',j===k));const b=th[k],c=b&&b.parentNode;if(b){const r=b.getBoundingClientRect(),q=c.getBoundingClientRect();if(r.left<q.left||r.right>q.right)c.scrollBy({left:r.left-q.left-(q.width-r.width)/2,behavior:'smooth'})}};
 let tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(mark,80)},{passive:true});mark();
 $('next').onclick=()=>show(cur()+1);$('prev').onclick=()=>show(cur()-1);
 th.forEach((b,j)=>b.onclick=()=>show(j));
