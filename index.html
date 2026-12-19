@@ -277,13 +277,13 @@ f.addEventListener('submit',e=>{
   const o={website:f.website.value,name:f.name.value,tel,wilaya:wSel.value,commune:cSel.value,adresse:desk()?'':f.adresse.value,
     desk:desk(),edition:f.edition.value,qty,note:''};
   try{localStorage.setItem('lp',JSON.stringify({name:o.name,tel}))}catch(e){}
-  const go=$('go');go.disabled=true;go.firstChild.textContent='راهي تتبعث…';
-  const fail=tx=>{go.disabled=false;go.firstChild.textContent='أطلب الآن';msg.textContent=tx;$('order').scrollIntoView({behavior:'smooth'})};
-  fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})
+  const go=$('go'),tot=(qty*CFG.price+(desk()?CFG.shipDesk:CFG.shipHome))/10;
+  const fail=tx=>{document.body.classList.remove('sent');go.disabled=false;msg.textContent=tx;$('order').scrollIntoView({behavior:'smooth'})};
+  go.disabled=true;$('dTot').textContent='المجموع هو '+tot+' ألف';document.body.classList.add('sent');scrollTo(0,0);
+  fetch(ORDER_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})
   .then(x=>x.json()).then(r=>{
     if(!r||!r.ok)return fail((r&&r.msg)||'وقع مشكل، عاود جرب');
-    $('dTot').textContent=r.again?'طلبيتك مسجلة من قبل.':'المجموع هو '+(qty*CFG.price+(desk()?CFG.shipDesk:CFG.shipHome))/10+' ألف';
-    document.body.classList.add('sent');scrollTo(0,0);
+    if(r.again)$('dTot').textContent='طلبيتك مسجلة من قبل.';
   }).catch(()=>fail('ما وصلتش الطلبية، تأكد من الانترنت وعاود'));
 });
 sum();
