@@ -100,12 +100,12 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 
 <header class="hero">
   <h1><em>المرشد المعين</em> في تسهيل حفظ القرآن الكريم</h1>
+  <div class="price" style="margin:6px 0 0"><b>3500 دج</b><span>+ 400 دج التوصيل</span></div>
   <section class="gal" aria-label="صور من داخل الكتاب">
   
   <div class="track" id="track"><figure><img src="img/01.webp" fetchpriority="high" loading="eager" decoding="async" width="1080" height="1080" alt="الجزءان: من البقرة إلى الكهف · من الكهف إلى الناس" loading="eager" width="720" height="720"></figure><figure><img src="img/02.webp" loading="eager" decoding="async" width="1080" height="1080" alt="طباعة فاخرة وتجليد متين" loading="lazy" width="720" height="720"></figure><figure><img src="img/03.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="إهداء: وإنّه لكتاب عزيز" loading="lazy" width="720" height="720"></figure><figure><img src="img/04.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="نبذة عن هذا الكتاب" loading="lazy" width="720" height="720"></figure><figure><img src="img/05.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية الحفظ" loading="lazy" width="720" height="720"></figure><figure><img src="img/06.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="شرح خطة الحفظ" loading="lazy" width="720" height="720"></figure><figure><img src="img/07.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="صفحة المصحف بخط واضح" loading="lazy" width="720" height="720"></figure><figure><img src="img/08.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="سورة الفاتحة مع خانات المتابعة" loading="lazy" width="720" height="720"></figure><figure><img src="img/09.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات التكرار جنب كل صفحة" loading="lazy" width="720" height="720"></figure><figure><img src="img/10.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات المتابعة جنب كل صفحة" loading="lazy" width="720" height="720"></figure><figure><img src="img/11.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="التكرار والمراجعة في كل صفحة" loading="lazy" width="720" height="720"></figure><figure><img src="img/12.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الأول" loading="lazy" width="720" height="720"></figure><figure><img src="img/13.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الثاني" loading="lazy" width="720" height="720"></figure><figure><img src="img/14.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية المراجعة" loading="lazy" width="720" height="720"></figure></div>
   <div class="dots" id="dots" aria-hidden="true"></div>
 </section>
-  <div class="price"><b>3500 دج</b><span>+ 400 دج التوصيل</span></div>
   <br><a class="cta" href="#f">املأ معلوماتك أسفل <svg class="arr" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </header>
 
@@ -270,7 +270,7 @@ html.wait #app-wait{display:block}
   var fr=document.createElement('iframe');
   fr.id='app-frame';fr.title='استمارة الطلب';fr.setAttribute('allow','clipboard-write');fr.tabIndex=-1;
   fr.addEventListener('load',function(){setTimeout(function(){ready=true;
-    if(want||(!touched&&scrollY<300))show();},300)});
+    if(want)show();},300)});
   function show(){html.classList.remove('wait');html.classList.add('app');fr.tabIndex=0;scrollTo(0,0)}
   window.useApp=function(){want=true;if(ready)show();else html.classList.add('wait')};
   var form=document.getElementById('f');
