@@ -232,7 +232,9 @@ cSel.addEventListener('change',deskState);
 f.querySelectorAll('input[name=desk]').forEach(r=>r.addEventListener('change',deskState));
 $('minus').onclick=()=>{qty=Math.max(1,qty-1);sum()};
 $('plus').onclick=()=>{qty=Math.min(CFG.maxQty,qty+1);sum()};
-try{const s=JSON.parse(localStorage.getItem('lp')||'{}');if(s.name)f.name.value=s.name;if(s.tel)f.tel.value=s.tel}catch(e){}
+try{localStorage.removeItem('lp')}catch(e){}
+const clr=()=>{f.reset();f.querySelectorAll('select,input[type=radio]').forEach(x=>x.dispatchEvent(new Event('change',{bubbles:true})));$('msg').textContent=''};clr();
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
 /* gallery: swipe, arrows, thumbnails */
@@ -276,7 +278,6 @@ f.addEventListener('submit',e=>{
   if(!cSel.value)return bad(cSel,'اختر البلدية');
   const o={website:f.website.value,name:f.name.value,tel,wilaya:wSel.value,commune:cSel.value,adresse:desk()?'':f.adresse.value,
     desk:desk(),edition:f.edition.value,qty,note:''};
-  try{localStorage.setItem('lp',JSON.stringify({name:o.name,tel}))}catch(e){}
   const go=$('go'),tot=(qty*CFG.price+(desk()?CFG.shipDesk:CFG.shipHome))/10;
   const fail=tx=>{document.body.classList.remove('sent');go.disabled=false;msg.textContent=tx;$('order').scrollIntoView({behavior:'smooth'})};
   go.disabled=true;$('dTot').textContent='المجموع هو '+tot+' ألف';document.body.classList.add('sent');scrollTo(0,0);
@@ -284,6 +285,7 @@ f.addEventListener('submit',e=>{
   .then(x=>x.json()).then(r=>{
     if(!r||!r.ok)return fail((r&&r.msg)||'وقع مشكل، عاود جرب');
     if(r.again)$('dTot').textContent='طلبيتك مسجلة من قبل.';
+    clr();sum();
   }).catch(()=>fail('ما وصلتش الطلبية، تأكد من الانترنت وعاود'));
 });
 sum();
