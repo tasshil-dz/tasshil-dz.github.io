@@ -42,14 +42,13 @@ button{font:inherit;cursor:pointer}
 .hero p{margin:0 auto;max-width:28em;color:var(--mut)}
 
 /* gallery */
-.gal{margin:18px -18px 0}
-.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal{margin:18px -18px 0;position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--soft)}
 .track::-webkit-scrollbar{display:none}
-.track figure{flex:0 0 84%;margin:0;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
 .track img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.track figcaption{padding:9px 12px;font-weight:700;font-size:14px;color:var(--br2);text-align:center}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
-.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s;cursor:pointer}
 .dots i.on{background:var(--br);width:20px}
 
 /* price */
@@ -138,7 +137,7 @@ html.gw #gwait{display:block}
   <h1><span>المرشد المعين</span> في تسهيل حفظ القرآن الكريم</h1>
   <p>مصحف في جزأين، فيه خطة حفظ واضحة وخانات للتكرار والمراجعة جنب كل صفحة.</p>
   <section class="gal" aria-label="صور من داخل الكتاب">
-    <div class="track" id="track"><figure><img src="../img/01.webp" fetchpriority="high" loading="eager" decoding="async" width="1080" height="1080" alt="الجزءان: من البقرة إلى الكهف · من الكهف إلى الناس"><figcaption>الجزءان: من البقرة إلى الكهف · من الكهف إلى الناس</figcaption></figure><figure><img src="../img/02.webp" loading="eager" decoding="async" width="1080" height="1080" alt="طباعة فاخرة وتجليد متين"><figcaption>طباعة فاخرة وتجليد متين</figcaption></figure><figure><img src="../img/03.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="إهداء: وإنّه لكتاب عزيز"><figcaption>إهداء: وإنّه لكتاب عزيز</figcaption></figure><figure><img src="../img/04.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="نبذة عن هذا الكتاب"><figcaption>نبذة عن هذا الكتاب</figcaption></figure><figure><img src="../img/05.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية الحفظ"><figcaption>كيفية الحفظ</figcaption></figure><figure><img src="../img/06.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="شرح خطة الحفظ"><figcaption>شرح خطة الحفظ</figcaption></figure><figure><img src="../img/07.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="صفحة المصحف بخط واضح"><figcaption>صفحة المصحف بخط واضح</figcaption></figure><figure><img src="../img/08.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="سورة الفاتحة مع خانات المتابعة"><figcaption>سورة الفاتحة مع خانات المتابعة</figcaption></figure><figure><img src="../img/09.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات التكرار جنب كل صفحة"><figcaption>خانات التكرار جنب كل صفحة</figcaption></figure><figure><img src="../img/10.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات المتابعة جنب كل صفحة"><figcaption>خانات المتابعة جنب كل صفحة</figcaption></figure><figure><img src="../img/11.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="التكرار والمراجعة في كل صفحة"><figcaption>التكرار والمراجعة في كل صفحة</figcaption></figure><figure><img src="../img/12.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الأول"><figcaption>فهرس الحفظ — الجزء الأول</figcaption></figure><figure><img src="../img/13.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الثاني"><figcaption>فهرس الحفظ — الجزء الثاني</figcaption></figure><figure><img src="../img/14.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية المراجعة"><figcaption>كيفية المراجعة</figcaption></figure></div>
+    <div class="track" id="track"><figure><img src="../img/01.webp" fetchpriority="high" loading="eager" decoding="async" width="1080" height="1080" alt="الجزءان: من البقرة إلى الكهف · من الكهف إلى الناس"></figure><figure><img src="../img/02.webp" loading="eager" decoding="async" width="1080" height="1080" alt="طباعة فاخرة وتجليد متين"></figure><figure><img src="../img/03.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="إهداء: وإنّه لكتاب عزيز"></figure><figure><img src="../img/04.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="نبذة عن هذا الكتاب"></figure><figure><img src="../img/05.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية الحفظ"></figure><figure><img src="../img/06.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="شرح خطة الحفظ"></figure><figure><img src="../img/07.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="صفحة المصحف بخط واضح"></figure><figure><img src="../img/08.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="سورة الفاتحة مع خانات المتابعة"></figure><figure><img src="../img/09.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات التكرار جنب كل صفحة"></figure><figure><img src="../img/10.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="خانات المتابعة جنب كل صفحة"></figure><figure><img src="../img/11.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="التكرار والمراجعة في كل صفحة"></figure><figure><img src="../img/12.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الأول"></figure><figure><img src="../img/13.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="فهرس الحفظ — الجزء الثاني"></figure><figure><img src="../img/14.webp" loading="lazy" decoding="async" width="1080" height="1080" alt="كيفية المراجعة"></figure></div>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </section>
   <div class="price">
@@ -257,8 +256,19 @@ try{const s=JSON.parse(localStorage.getItem('lp')||'{}');if(s.name)f.name.value=
 /* gallery dots */
 const t=$('track'),d=$('dots');
 d.innerHTML='<i></i>'.repeat(t.children.length);
-const u=()=>{const w=t.children[0].offsetWidth+12;const k=Math.round(Math.abs(t.scrollLeft)/w);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))};
+const n=t.children.length,rtl=getComputedStyle(t).direction==='rtl';
+const cur=()=>Math.round(Math.abs(t.scrollLeft)/t.clientWidth);
+const go=k=>t.scrollTo({left:(rtl?-1:1)*k*t.clientWidth,behavior:'smooth'});
+const u=()=>{const k=cur();[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))};
 t.addEventListener('scroll',u,{passive:true});u();
+[...d.children].forEach((e,j)=>e.onclick=()=>{stop();go(j)});
+/* الصور تتبدّل وحدها كل 3.5 ثانية، وتحبس كي يلمسها الزبون */
+let auto=null,seen=true;const stop=()=>{clearInterval(auto);auto=null};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  auto=setInterval(()=>{if(seen&&!document.hidden)go((cur()+1)%n)},3500);
+  ['pointerdown','touchstart','wheel'].forEach(ev=>t.addEventListener(ev,stop,{passive:true,once:true}));
+  if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.5}).observe(t);
+}
 /* sticky button hides while the form is on screen */
 if('IntersectionObserver'in window)new IntersectionObserver(e=>$('sticky').classList.toggle('hide',e[0].isIntersecting),{threshold:.05}).observe($('order'));
 
