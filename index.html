@@ -90,7 +90,11 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 .sticky.hide{transform:translateY(110%)}
 @media(prefers-reduced-motion:no-preference){.book{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px) rotate(-2deg)}}.go:not(:disabled),.cta{animation:pulse 2.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.03)}}}
 @media(prefers-reduced-motion:reduce){.bar .tk{animation:none}}
-.hero .gal{margin:16px auto 0;padding:0;text-align:start}.hero .gal figcaption{color:var(--ink)}.hero .gal .track figure{box-shadow:0 10px 26px rgba(78,55,20,.18)}.cta .arr{animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}.cta{font-size:17px}.hero .gal .track img{aspect-ratio:4/5}.hero{padding-bottom:30px}main{margin-top:22px}.hero .gal .track{gap:12px}.hero .gal .track figure{flex:0 0 100%;background:#fff;border:1.5px solid #1f1f1f;border-radius:12px;box-shadow:0 8px 20px rgba(78,55,20,.15)}.hero .gal .track img{aspect-ratio:1/1;object-fit:cover}</style>
+.hero .gal{margin:16px auto 0;padding:0;text-align:start}.hero .gal figcaption{color:var(--ink)}.hero .gal .track figure{box-shadow:0 10px 26px rgba(78,55,20,.18)}.cta .arr{animation:bob 1.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}.cta{font-size:17px}.hero .gal .track img{aspect-ratio:4/5}.hero{padding-bottom:30px}main{margin-top:22px}.hero .gal .track{gap:12px}.hero .gal .track figure{flex:0 0 100%;background:#fff;border:1.5px solid #1f1f1f;border-radius:12px;box-shadow:0 8px 20px rgba(78,55,20,.15)}.hero .gal .track img{aspect-ratio:1/1;object-fit:cover}
+/* الصور بعرض الشاشة كامل في التيليفون */
+.hero .gal{margin:16px -14px 0;max-width:none}.hero .gal .track{gap:0;padding-bottom:0}.hero .gal .track figure{border:0;border-radius:0;box-shadow:none;scroll-snap-stop:always}
+@media(min-width:560px){.hero .gal{max-width:520px;margin:16px auto 0}.hero .gal .track figure{border-radius:12px}}
+</style>
 </head>
 <body>
 <div class="bar" aria-label="معلومات التوصيل"><div class="tk">
@@ -183,7 +187,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.5}
 
 <div class="sticky" id="sticky"><a href="#f">🛒 اطلب دروك — الدفع عند الاستلام</a></div>
 <script>
-(()=>{const s=document.getElementById('sticky'),f=document.getElementById('f');const t=document.getElementById('track'),d=document.getElementById('dots');if(t&&t.children.length){d.innerHTML='<i></i>'.repeat(t.children.length);const u=()=>{const w=t.children[0].offsetWidth+10;const k=Math.round(Math.abs(t.scrollLeft)/w);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))};t.addEventListener('scroll',u,{passive:true});u();}if(!('IntersectionObserver'in window))return;
+(()=>{const s=document.getElementById('sticky'),f=document.getElementById('f');const t=document.getElementById('track'),d=document.getElementById('dots');if(t&&t.children.length){d.innerHTML='<i></i>'.repeat(t.children.length);const u=()=>{const w=t.clientWidth;const k=Math.round(Math.abs(t.scrollLeft)/w);[...d.children].forEach((e,j)=>e.classList.toggle('on',j===k))};t.addEventListener('scroll',u,{passive:true});u();}if(!('IntersectionObserver'in window))return;
 new IntersectionObserver(e=>s.classList.toggle('hide',e[0].isIntersecting),{threshold:.08}).observe(f);})();
 </script>
 
