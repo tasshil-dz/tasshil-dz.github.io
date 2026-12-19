@@ -11,26 +11,24 @@
 <link rel="preconnect" href="https://script.google.com">
 <style>
 html,body{margin:0;height:100%;background:#faf6ee;color:#4e3714;font-family:Tahoma,sans-serif}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .3s}
-iframe.on{opacity:1}
+/* الشعار يبان حتى توجد صفحة Google، ومن بعد تبان في الحين (بلا دائرة وبلا انتظار زايد) */
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;visibility:hidden}
+iframe.on{visibility:visible}
 .w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
 img{width:96px;height:96px;border-radius:20px}
 h1{margin:0;font-size:22px}
-.sp{width:28px;height:28px;border:3px solid #e6d6b2;border-top-color:#8a6326;border-radius:50%;animation:r .8s linear infinite}
-@keyframes r{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="w" id="ld">
   <img src="icon-192.png" alt="">
   <h1>طلبيات المرشد</h1>
-  <div class="sp" aria-label="جاري الفتح"></div>
 </div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbx27jJ3hy7tStLytVWw22I53Gp0E_eQRjj0Vq231-_Xg99PbDlCslIeVX5-NPqTIar5/exec?admin" title="طلبيات المرشد" allow="autoplay; clipboard-write"></iframe>
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 var f=document.getElementById('app');
-f.addEventListener('load',function(){setTimeout(function(){f.className='on';document.getElementById('ld').style.display='none'},300)});
+f.addEventListener('load',function(){f.className='on';document.getElementById('ld').style.display='none'});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
 </html>

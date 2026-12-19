@@ -1,4 +1,4 @@
-// v2: always fetch a fresh copy of the app page
+// v3: always fetch a fresh copy of the app page
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
