@@ -75,6 +75,7 @@ input::placeholder{color:#9ca3af}
 input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-t)}
 [aria-invalid=true]{border-color:var(--err)!important}
 .deliv{margin-top:12px}
+.edi{margin-bottom:12px}.edi .lbl{margin-top:0}
 .deliv .chips label{flex:1;justify-content:center;font-size:15px}
 .hint{font-size:13px;color:var(--mut);margin-top:6px}
 .hint:empty{display:none}
@@ -133,15 +134,16 @@ html.gw #gwait{display:block}
   <div class="thumbs" id="thumbs"><button type="button" aria-label="الصورة 1"><img src="photos/t01.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 2"><img src="photos/t05.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 3"><img src="photos/t06.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 4"><img src="photos/t07.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 5"><img src="photos/t08.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 6"><img src="photos/t09.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 7"><img src="photos/t10.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 8"><img src="photos/t11.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 9"><img src="photos/t12.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 10"><img src="photos/t13.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 11"><img src="photos/t14.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 12"><img src="photos/t15.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 13"><img src="photos/t16.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 14"><img src="photos/t17.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 15"><img src="photos/t02.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 16"><img src="photos/t03.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 17"><img src="photos/t04.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button></div>
 
   <form id="f" novalidate>
-    <div class="lbl">إختر الرواية</div>
-    <div class="chips">
-      <label><input type="radio" name="edition" value="ورش" checked>ورش عن نافع</label>
-      <label><input type="radio" name="edition" value="حفص">حفص عن عاصم</label>
-    </div>
-
     <section class="card" id="order">
       <h2>املأ الاستمارة للطلب</h2>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="edi">
+        <div class="lbl">إختر الرواية</div>
+        <div class="chips">
+          <label><input type="radio" name="edition" value="ورش" checked>ورش عن نافع</label>
+          <label><input type="radio" name="edition" value="حفص">حفص عن عاصم</label>
+        </div>
+      </div>
       <div class="grid">
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="name" name="name" autocomplete="name" placeholder="الإسم" aria-label="الإسم"></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" aria-label="رقم الهاتف"></div>
