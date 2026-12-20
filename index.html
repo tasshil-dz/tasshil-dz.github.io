@@ -76,7 +76,7 @@ input::placeholder{color:#9ca3af}
 input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-t)}
 [aria-invalid=true]{border-color:var(--err)!important}
 .deliv{margin-top:12px}
-.edi{margin-bottom:12px}.edi .lbl{margin-top:0}
+.edi{grid-column:1/-1;margin:2px 0}.edi .lbl{margin-top:0}
 .edi .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .edi .chips label{justify-content:center;gap:6px;min-height:54px;padding:8px 6px;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s,box-shadow .25s;animation:ediIn .6s cubic-bezier(.3,1.4,.5,1) both}
 .edi .chips label:nth-child(2){animation-delay:.12s}
@@ -152,17 +152,17 @@ html.gw #gwait{display:block}
     <h2 class="fh">املأ معلوماتك في الأسفل</h2>
     <section class="card" id="order">
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="edi">
-        <div class="chips">
-          <label><input type="radio" name="edition" value="ورش" checked>ورش عن نافع</label>
-          <label><input type="radio" name="edition" value="حفص">حفص عن عاصم</label>
-        </div>
-      </div>
       <div class="grid">
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="name" name="name" autocomplete="name" placeholder="الإسم" aria-label="الإسم"></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" aria-label="رقم الهاتف"></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg><select id="wilaya" name="wilaya" aria-label="الولاية"><option value="">اختر ولايتك</option></select></div>
         <div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-6h4v6"/></svg><select id="commune" name="commune" disabled aria-label="البلدية"><option value="">اختر البلدية</option></select></div>
+        <div class="edi full">
+          <div class="chips">
+            <label><input type="radio" name="edition" value="ورش" checked>ورش عن نافع</label>
+            <label><input type="radio" name="edition" value="حفص">حفص عن عاصم</label>
+          </div>
+        </div>
         <div class="in full" id="adrBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input id="adresse" name="adresse" autocomplete="street-address" placeholder="العنوان الكامل" aria-label="العنوان الكامل"></div>
       </div>
       <div class="deliv">
