@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer}
 
 /* title + price */
 h1{font-family:'El Messiri',Rubik,sans-serif;font-size:28px;font-weight:700;line-height:1.5;margin:16px 0 6px;color:#0f172a}
-.price{color:var(--red);font-size:22px;font-weight:700} .price .k{margin-inline-start:6px;white-space:nowrap}
+.price{color:var(--red);font-size:22px;font-weight:700} .price .k{margin-inline-start:14px;white-space:nowrap;font-size:17px;font-weight:600;color:var(--mut)}
 .badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:8px;background:var(--blue-t);color:var(--blue);font-size:15px;font-weight:700}
 .badge svg{width:18px;height:18px}
 hr{border:0;border-top:1px solid var(--line2);margin:14px 0}
@@ -215,7 +215,7 @@ const f=$('f'),wSel=$('wilaya'),cSel=$('commune');
 let qty=1;
 const fmt=n=>'\u2066'+n+'\u2069 دج';
 const normTel=t=>{let x=String(t||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(x.startsWith('00213'))x=x.slice(5);else if(x.startsWith('213'))x=x.slice(3);if(x.length===9&&/^[567]/.test(x))x='0'+x;return x};
-$('pTop').textContent=(CFG.price+CFG.shipHome)/10+' ألف';$('pShip').textContent='توصيل مجاني حتى باب الدار';
+$('pTop').innerHTML=(CFG.price+CFG.shipHome)/10+' ألف <span class="k">('+(CFG.price+CFG.shipHome)+' دج)</span>';$('pShip').textContent='توصيل مجاني حتى باب الدار';
 wSel.innerHTML+=W.map((n,i)=>SKIP.includes(i+1)?'':`<option value="${i+1}">${String(i+1).padStart(2,'0')} - ${n}</option>`).join('');
 const desk=()=>f.desk.value==='1';
 function fillCommunes(){
