@@ -134,6 +134,14 @@ html.g,html.g body{overflow:hidden}
 #gwait{position:fixed;inset:auto 16px 100px;z-index:51;max-width:528px;margin:auto;background:var(--ink);color:#fff;text-align:center;font-weight:500;border-radius:10px;padding:12px;display:none}
 html.gw #gwait{display:block}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','723071232960947');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=723071232960947&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -282,6 +290,7 @@ function useGoogle(){
   else h.classList.add('gw');
 }
 ['pointerdown','focusin'].forEach(ev=>$('order').addEventListener(ev,()=>{if(direct!==true)useGoogle()},{once:true}));
+{let ic=false;['pointerdown','focusin'].forEach(ev=>$('order').addEventListener(ev,()=>{if(ic)return;ic=true;if(window.fbq)fbq('track','InitiateCheckout',{value:CFG.price+CFG.shipHome,currency:'DZD',content_name:'المرشد المعين',num_items:qty})}))}
 setTimeout(()=>{if(direct===false)loadGoogle()},1500);
 
 f.addEventListener('submit',e=>{
@@ -304,6 +313,7 @@ f.addEventListener('submit',e=>{
   .then(x=>x.json()).then(r=>{
     if(!r||!r.ok)return fail((r&&r.msg)||'وقع مشكل، عاود جرب');
     if(r.again)$('dTot').textContent='طلبيتك مسجلة من قبل.';
+    else if(window.fbq)fbq('track','Purchase',{value:tot*10,currency:'DZD',content_name:'المرشد المعين',num_items:o.qty});
     clr();sum();
   }).catch(()=>fail('ما وصلتش الطلبية، تأكد من الانترنت وعاود'));
 });
