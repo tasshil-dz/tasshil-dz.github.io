@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامج الزهراوين</title>
+<meta name="description" content="برنامج 100 يوم لحفظ سورة البقرة وآل عمران مع كتاب الزهراوين">
+<meta name="theme-color" content="#e6f8ee">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الزهراوين">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--g:#149a5c;--g2:#0e9f84;--gt:#e7f8ee;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--gold:#b08632}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(180deg,#e6f8ee 0,#f4fcf7 240px,#fff 520px) no-repeat,#fff;color:var(--ink);font:16px/1.6 Rubik,Tahoma,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:'El Messiri',Rubik,sans-serif;font-size:26px;margin:0;line-height:1.3}
+.streak{display:flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #cdeedb;font-weight:700;color:#c2410c;white-space:nowrap}
+.prog{margin-top:14px;background:#fff;border:1px solid #cdeedb;border-radius:16px;padding:12px 14px;box-shadow:0 8px 22px rgba(16,120,80,.08)}
+.prog .row{display:flex;justify-content:space-between;font-size:14.5px;color:var(--mut)}
+.prog .row b{color:var(--ink)}
+.barx{height:10px;border-radius:99px;background:#e3f3ea;margin-top:8px;overflow:hidden}
+.barx i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1bb26b,#0e9f84);transition:width .6s}
+.card{margin-top:16px;background:#fff;border:1px solid #cdeedb;border-radius:18px;padding:16px 14px;box-shadow:0 10px 28px rgba(16,120,80,.10)}
+.day{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14.5px}
+.day .nav{display:flex;gap:6px}
+.day .nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.day .nav button:disabled{opacity:.35}
+.day .nav svg{width:18px;height:18px}
+.what{margin:6px 0 2px;font-size:23px;font-weight:700;line-height:1.4}
+.what small{display:block;font-size:15px;font-weight:500;color:var(--g)}
+.type{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:8px;font-size:13.5px;font-weight:600;background:var(--gt);color:var(--g)}
+.type.rev{background:#fef3c7;color:#92400e}
+.fr{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px}
+.fr h3{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.fr h3 .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;background:var(--c,#149a5c)}
+.fr.ok{border-color:#9fdcb8;background:#f6fdf9}
+.fr.ok h3::after{content:"✓";margin-inline-start:auto;color:var(--g);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{position:relative;overflow:hidden;min-height:62px;border-radius:12px;border:1px solid var(--line);background:#f9fafb;display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.25;user-select:none;transition:transform .12s}
+.st:active{transform:scale(.95)}
+.st i{position:absolute;inset:auto 0 0 0;height:0;background:linear-gradient(0deg,#c9f0da,#e7f8ee);transition:height .2s}
+.st span{position:relative;font-size:13.5px;color:var(--mut)}
+.st b{position:relative;display:block;font-size:19px;color:var(--ink)}
+.st.full{border-color:var(--g);background:#ecfdf3}
+.st.full b{color:var(--g)}
+.st.full b::after{content:" ✓"}
+.pg{width:100%;background:#fff;text-align:start;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.pg.ok{border-color:#9fdcb8;background:#f6fdf9}
+.pg .ck{width:34px;height:34px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;display:grid;place-items:center;font-weight:700;color:#fff}
+.pg.ok .ck{background:var(--g);border-color:var(--g)}
+.done{margin-top:14px;width:100%;height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#1bb26b,#0e9f84);color:#fff;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(20,154,92,.35)}
+.done.was{background:#fff;color:var(--g);border:1.5px solid var(--g);box-shadow:none}
+.tip{margin:10px 0 0;font-size:13.5px;color:var(--mut);text-align:center}
+.map h2{margin:0 0 10px;font-size:17px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.dots button{aspect-ratio:1;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:11px;color:var(--mut);padding:0}
+.dots button.r{border-style:dashed;border-color:#f59e0b}
+.dots button.ok{background:var(--g);border-color:var(--g);color:#fff}
+.dots button.cur{box-shadow:0 0 0 3px #a7e3c2;border-color:var(--g);color:var(--g);font-weight:700}
+.dots button.ok.cur{color:#fff}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px;border:1px solid #d1d5db}
+.how{font-size:14.5px;color:#374151}
+.how h2{margin:0 0 6px;font-size:17px}
+.how p{margin:4px 0}
+.reset{display:block;margin:18px auto 0;background:none;border:0;color:#9ca3af;font-size:13px;text-decoration:underline}
+.toast{position:fixed;inset:0;display:grid;place-items:center;background:rgba(17,24,39,.45);z-index:20;padding:20px}
+.toast div{background:#fff;border-radius:20px;padding:26px 20px;text-align:center;max-width:340px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.toast .em{font-size:52px;line-height:1}
+.toast h3{font-family:'El Messiri',Rubik,sans-serif;font-size:24px;margin:8px 0 4px}
+.toast p{margin:0 0 14px;color:var(--mut)}
+.toast button{border:0;border-radius:12px;background:var(--g);color:#fff;padding:10px 26px;font-weight:700}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>برنامج الزهراوين</h1>
+    <div class="streak" title="أيام متتالية">🔥 <span id="streak">0</span></div>
+  </header>
+
+  <div class="prog">
+    <div class="row"><span>حفظت <b id="pDone">0</b> من 75 صفحة</span><span><b id="pPct">0</b>%</span></div>
+    <div class="barx"><i id="pBar"></i></div>
+  </div>
+
+  <section class="card" id="today">
+    <div class="day">
+      <span id="dLbl"></span>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="اليوم اللي قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button type="button" id="next" aria-label="اليوم اللي بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="what" id="what"></div>
+    <span class="type" id="type"></span>
+    <div id="body"></div>
+    <button type="button" class="done" id="done">أكملت ورد اليوم ✓</button>
+    <p class="tip" id="tip"></p>
+  </section>
+
+  <section class="card map">
+    <h2>البرنامج: 100 يوم</h2>
+    <div class="dots" id="dots"></div>
+    <div class="legend"><span><i style="background:var(--g);border-color:var(--g)"></i>مكمّل</span><span><i></i>حفظ</span><span><i style="border:1px dashed #f59e0b"></i>مراجعة</span></div>
+  </section>
+
+  <section class="card how">
+    <h2>كيفاش تخدم</h2>
+    <p>📖 حل الكتاب على الصفحة المكتوبة في ورد اليوم.</p>
+    <p>👆 في كل إطار: كل ما تكرر، اضغط على الزر مرة. البناء 15، التثبيت 20، الترسيخ 15.</p>
+    <p>✅ كي تكمّل، اضغط «أكملت ورد اليوم» ويتحلّك اليوم اللي بعدو.</p>
+    <p>🔁 بعد كل 3 أيام حفظ، يوم مراجعة للصفحات اللي حفظت.</p>
+  </section>
+
+  <button type="button" class="reset" id="reset">نبدا البرنامج من الأول</button>
+</div>
+
+<div class="toast" id="toast" hidden><div><div class="em" id="tEm"></div><h3 id="tH"></h3><p id="tP"></p><button type="button" id="tOk">بارك الله فيك</button></div></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const COLORS=['#b08632','#4c9654','#d6823c','#467db9'];
+const STEPS=[['البناء',15],['التثبيت',20],['الترسيخ',15]];
+/* build the 100-day plan: one book page per day, a review day after every 3 pages */
+const DAYS=[];let memo=[];
+const pages=[];
+for(let p=2;p<=49;p++)pages.push({s:'البقرة',p,f:p===2?2:p===49?3:4});
+for(let p=50;p<=76;p++)pages.push({s:'آل عمران',p,f:4});
+pages.forEach((pg,i)=>{
+  DAYS.push({t:'m',...pg});memo.push(pg);
+  const endSurah=!pages[i+1]||pages[i+1].s!==pg.s;
+  if(memo.length===3||endSurah){DAYS.push({t:'r',s:pg.s,pages:memo.map(x=>x.p),end:endSurah});memo=[]}
+});
+/* Baqarah 48 pages -> 16 reviews, Al Imran 27 -> 9 reviews: 100 days */
+
+const KEY='zahrawayn1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.done=S.done||{};S.c=S.c||{};S.dates=S.dates||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const firstOpen=()=>{for(let i=0;i<DAYS.length;i++)if(!S.done[i])return i;return DAYS.length-1};
+let view=firstOpen();
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function streak(){
+  const set=new Set(S.dates);let n=0;const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  while(set.has(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function progress(){
+  let n=0;DAYS.forEach((d,i)=>{if(d.t==='m'&&S.done[i])n++});
+  $('pDone').textContent=n;const pct=Math.round(n/75*100);$('pPct').textContent=pct;$('pBar').style.width=pct+'%';
+  $('streak').textContent=streak();
+}
+function dots(){
+  const box=$('dots');box.innerHTML='';
+  DAYS.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.className=(d.t==='r'?'r ':'')+(S.done[i]?'ok ':'')+(i===view?'cur':'');
+    b.setAttribute('aria-label','اليوم '+(i+1));b.onclick=()=>{view=i;render();$('today').scrollIntoView({behavior:'smooth'})};box.appendChild(b)});
+}
+function stepBtn(key,name,max){
+  const b=document.createElement('button');b.type='button';b.className='st';
+  const draw=()=>{const v=S.c[key]||0;b.innerHTML='<i style="height:'+(v/max*100)+'%"></i><span>'+name+'</span><b>'+v+' من '+max+'</b>';b.classList.toggle('full',v>=max)};
+  b.onclick=()=>{const v=S.c[key]||0;S.c[key]=v>=max?0:v+1;save();draw();check();if(S.c[key]===max&&navigator.vibrate)navigator.vibrate(40)};
+  draw();return b;
+}
+let check=()=>{};
+function render(){
+  const d=DAYS[view];
+  $('dLbl').textContent='اليوم '+(view+1)+' من 100';
+  $('prev').disabled=view===0;$('next').disabled=view===DAYS.length-1;
+  const body=$('body');body.innerHTML='';
+  if(d.t==='m'){
+    $('what').innerHTML='احفظ الصفحة '+d.p+'<small>سورة '+d.s+'</small>';
+    $('type').textContent='يوم حفظ';$('type').className='type';
+    $('tip').textContent='اضغط على الزر كل مرة تكرر. ضغطة زايدة كي يكمل ترجع للصفر.';
+    const frs=[];
+    for(let f=0;f<d.f;f++){
+      const box=document.createElement('div');box.className='fr';box.style.setProperty('--c',COLORS[f%4]);
+      box.innerHTML='<h3><span class="n">'+(f+1)+'</span>الإطار '+(f+1)+'</h3>';
+      const g=document.createElement('div');g.className='steps';
+      STEPS.forEach((st,k)=>g.appendChild(stepBtn(view+'.'+f+'.'+k,st[0],st[1])));
+      box.appendChild(g);body.appendChild(box);frs.push(box);
+    }
+    check=()=>frs.forEach((box,f)=>box.classList.toggle('ok',STEPS.every((st,k)=>(S.c[view+'.'+f+'.'+k]||0)>=st[1])));
+  }else{
+    const a=d.pages[0],b=d.pages[d.pages.length-1];
+    $('what').innerHTML=(a===b?'راجع الصفحة '+a:'راجع الصفحات من '+a+' إلى '+b)+'<small>سورة '+d.s+'</small>';
+    $('type').textContent='يوم مراجعة';$('type').className='type rev';
+    $('tip').textContent='اقرأ كل صفحة غيباً 5 مرات، وكي تكمّلها اضغط عليها.';
+    const rows=[];
+    d.pages.forEach(p=>{const key=view+'.p'+p;const r=document.createElement('button');r.type='button';r.className='pg';
+      r.innerHTML='<span>الصفحة '+p+' — 5 مرات غيباً</span><span class="ck">✓</span>';
+      r.onclick=()=>{S.c[key]=S.c[key]?0:1;save();check()};body.appendChild(r);rows.push([r,key])});
+    check=()=>rows.forEach(([r,key])=>r.classList.toggle('ok',!!S.c[key]));
+  }
+  check();
+  const was=!!S.done[view];
+  $('done').textContent=was?'كمّلت هذا اليوم ✓ (اضغط باش تلغيه)':'أكملت ورد اليوم ✓';
+  $('done').classList.toggle('was',was);
+  progress();dots();
+}
+function toast(em,h,p){$('tEm').textContent=em;$('tH').textContent=h;$('tP').textContent=p;$('toast').hidden=false}
+$('tOk').onclick=()=>{$('toast').hidden=true};
+$('done').onclick=()=>{
+  if(S.done[view]){delete S.done[view];save();render();return}
+  S.done[view]=1;if(!S.dates.includes(today()))S.dates.push(today());
+  if(S.dates.length>400)S.dates=S.dates.slice(-400);save();
+  const d=DAYS[view];
+  if(d.t==='r'&&d.end&&d.s==='البقرة')toast('🎉','ختمت سورة البقرة!','ما شاء الله، بارك الله فيك. نكمّلو مع آل عمران.');
+  else if(d.t==='r'&&d.end)toast('🏆','ختمت الزهراوين!','حفظت سورة البقرة وآل عمران. ﴿اقرؤوا الزهراوين﴾ نفعك الله بهما.');
+  else toast('🌿','بارك الله فيك','كمّلت اليوم '+(view+1)+'. نتلاقاو غدوة إن شاء الله.');
+  view=firstOpen();render();window.scrollTo({top:0,behavior:'smooth'});
+};
+$('prev').onclick=()=>{if(view>0){view--;render()}};
+$('next').onclick=()=>{if(view<DAYS.length-1){view++;render()}};
+$('reset').onclick=()=>{if(confirm('أكيد؟ يتمسح كل التقدّم وترجع لليوم الأول.')){S={done:{},c:{},dates:[]};save();view=0;render()}};
+render();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
