@@ -65,6 +65,19 @@ hr{border:0;border-top:1px solid var(--line2);margin:14px 0}
 .card{margin-top:8px;border:1px solid #cdeedb;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(16,120,80,.10);padding:16px 14px;scroll-margin-top:130px}
 .call{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;padding:12px;border:1px dashed #9fdcb8;border-radius:14px;background:#f0fbf4;color:var(--ink);text-decoration:none;font-size:16px;text-align:center}
 .call svg{width:20px;height:20px;flex:none;color:var(--blue)}.call b{color:var(--blue);font-size:18px;letter-spacing:.5px}
+.ben{margin-top:22px}
+.ben h2,.faq h2{font-family:'El Messiri',Rubik,sans-serif;font-size:22px;margin:0 0 10px;text-align:center}
+.bi{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3efe8;border-right:4px solid var(--c);border-radius:14px;padding:12px;margin-top:10px;box-shadow:0 4px 14px rgba(16,120,80,.06)}
+.bi .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}
+.bi b{display:block;font-size:16.5px;color:var(--ink)}
+.bi p{margin:2px 0 0;font-size:14.5px;color:#4b5563;line-height:1.6}
+.faq{margin-top:22px}
+.faq details{background:#fff;border:1px solid #e3efe8;border-radius:12px;margin-top:8px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 14px 13px;color:#4b5563;font-size:15px}
 .fh{margin:20px 0 0;text-align:center;font-size:19px;font-weight:700;color:var(--blue)}
 .card h2{margin:0 0 14px;text-align:center;font-size:18px;font-weight:500;color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -158,6 +171,15 @@ fbq('track','PageView');
   </section>
   <div class="thumbs" id="thumbs"><button type="button" aria-label="الصورة 1"><img src="photos/t01.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 2"><img src="photos/t05.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 3"><img src="photos/t06.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 4"><img src="photos/t07.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 5"><img src="photos/t08.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 6"><img src="photos/t09.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 7"><img src="photos/t10.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 8"><img src="photos/t11.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 9"><img src="photos/t12.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 10"><img src="photos/t13.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 11"><img src="photos/t14.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 12"><img src="photos/t15.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 13"><img src="photos/t16.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 14"><img src="photos/t17.webp" loading="lazy" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 15"><img src="photos/t02.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 16"><img src="photos/t03.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button><button type="button" aria-label="الصورة 17"><img src="photos/t04.webp" loading="eager" decoding="async" width="52" height="69" alt=""></button></div>
 
+  <section class="ben" aria-labelledby="benH">
+    <h2 id="benH">واش يعطيك الكتاب؟</h2>
+    <div class="bi" style="--c:#b08632"><span class="n">1</span><div><b>كل صفحة مقسّمة لإطارات ملوّنة</b><p>تحفظ قطعة قصيرة في كل جلسة، وآخر سطر في كل إطار يتعاود في اللي بعدو باش ما ينقطعش الحفظ.</p></div></div>
+    <div class="bi" style="--c:#4c9654"><span class="n">2</span><div><b>3 مراحل لكل إطار</b><p>البناء 15 مرة، التثبيت 20 مرة، الترسيخ 15 مرة. وتحط ✓ قدام كل مرحلة تكمّلها.</p></div></div>
+    <div class="bi" style="--c:#d6823c"><span class="n">3</span><div><b>ألوان التجويد على النص</b><p>المدود والغنة والإخفاء والإدغام ملوّنة على الحروف، تشوفها وأنت تحفظ.</p></div></div>
+    <div class="bi" style="--c:#467db9"><span class="n">4</span><div><b>كلمة الربط في أسفل كل صفحة</b><p>أول كلمات الصفحة اللي بعدها، باش تتصل الصفحات وأنت تسمّع.</p></div></div>
+    <div class="bi" style="--c:#149a5c"><span class="n">5</span><div><b>برنامج مراجعة واضح</b><p>مراجعة يومية، ومراجعة كل 3 أيام، ومراجعة كي تختم السورة. باش ما تنساش واش حفظت.</p></div></div>
+  </section>
+
   <form id="f" novalidate>
     <div class="edi">
       <div class="chips">
@@ -196,6 +218,14 @@ fbq('track','PageView');
       <div class="assure"><span>✓ الدفع عند الاستلام</span><span>✓ نتصلو بيك باش نأكدو</span></div>
     </section>
     <a class="call" href="tel:0542974529"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>للتواصل و الاستفسار اتصل <b dir="ltr">0542974529</b></span></a>
+    <section class="faq" aria-labelledby="faqH">
+      <h2 id="faqH">أسئلة شائعة</h2>
+      <details><summary>واش فيه القرآن كامل؟</summary><p>نعم، جزئين: الجزء الأول والجزء الثاني، 60 حزب.</p></details>
+      <details><summary>ورش ولا حفص؟</summary><p>كاين الروايتين: ورش عن نافع وحفص عن عاصم. تختار اللي تحب فوق الاستمارة.</p></details>
+      <details><summary>كيفاش نخلّص؟</summary><p>الدفع عند الاستلام: ما تخلّص حتى يوصلك الكتاب ليدّك.</p></details>
+      <details><summary>واش يوصل لولايتي؟</summary><p>نوصلو لـ 58 ولاية، لباب الدار ولا لمكتب World Express. بعد الطلب نتصلو بيك نأكدو معاك.</p></details>
+      <details><summary>يصلح للصغار؟</summary><p>الطريقة بسيطة ومتدرّجة، إطار صغير كل مرة، تصلح للكبار والصغار.</p></details>
+    </section>
   </form>
 
   <footer><b>المرشد المعين</b>الدفع عند الاستلام · التوصيل لـ 58 ولاية</footer>
