@@ -234,7 +234,7 @@ fbq('track','PageView');
 </div>
 
 <div class="bar"><div class="wrap">
-  <button class="buy" id="go" type="submit" form="f">أطلب الآن<span class="tag" id="bTot"></span></button>
+  <button class="buy" id="go" type="submit" form="f">أطلب مصحفك الآن</button>
 </div></div>
 <div id="gwait" role="status">لحظة…</div>
 
@@ -276,7 +276,6 @@ function sum(){
   $('sShip').textContent=fmt(ship);
   $('sProd').textContent=fmt(qty*CFG.price);
   $('sTot').textContent=fmt(tot);
-  $('bTot').textContent=fmt(tot);
 }
 f.addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid')){e.target.removeAttribute('aria-invalid');$('msg').textContent=''}});
 wSel.addEventListener('change',fillCommunes);
