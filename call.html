@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اتصال بالزبون</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#f4f7f5;color:#17352a;font-family:system-ui,sans-serif;text-align:center;padding:16px;box-sizing:border-box}
+#n{font-size:30px;font-weight:700;direction:ltr}
+#c{display:block;width:100%;max-width:340px;box-sizing:border-box;padding:22px;border-radius:16px;background:#14804a;color:#fff;font-size:24px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="n"></div>
+<a id="c">📞 اتصل دُرك</a>
+<script>
+// الرقم يجي من بعد # وما يتبعثش للسيرفر
+var d=location.hash.replace(/\D/g,''),n=document.getElementById('n'),c=document.getElementById('c');
+if(/^213[567]\d{8}$/.test(d)){
+  n.textContent='0'+d.slice(3);
+  c.href='tel:+'+d;
+  location.href=c.href;
+}else{n.textContent='الرقم ماشي صحيح';n.style.direction='rtl';c.style.display='none';}
+</script>
+</body>
+</html>
