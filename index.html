@@ -116,12 +116,6 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .sum div{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sum .tot{font-weight:600}
 .sum .tot span:last-child{color:var(--red);font-weight:700}
-.pledge{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 12px;border:2px solid #dc2626;border-radius:12px;background:#fff;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pledge input[type=checkbox]{all:revert;flex:0 0 22px;width:22px;height:22px;margin:0;padding:0;accent-color:var(--blue)}
-.pledge:has(input:checked){background:#fef2f2}
-.pledge .dua{font-size:14px;font-weight:600;color:#15803d;white-space:nowrap}
-.pledge[aria-invalid]{background:#fee2e2;animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .msg{margin-top:10px;color:var(--err);font-size:14px;font-weight:500;text-align:center}
 .msg:empty{display:none}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
@@ -215,7 +209,6 @@ fbq('track','PageView');
         <div><span>سعر التوصيل</span><span id="sShip"></span></div>
         <div class="tot"><span>التكلفة الإجمالية</span><span id="sTot"></span></div>
       </div>
-      <label class="pledge"><input type="checkbox" name="pledge" id="pledge"><span>أتعهد باستلام المصحف بإذن الله ودفع ثمنه عند وصوله <small class="dua">(ربي يوفقك و يسهلك)</small></span></label>
       <div class="msg" id="msg" role="alert"></div>
       <div class="assure"><span>✓ الدفع عند الاستلام</span><span>✓ نتصلو بيك باش نأكدو</span></div>
     </section>
@@ -324,7 +317,6 @@ function useGoogle(){
 {let ic=false;['pointerdown','focusin'].forEach(ev=>$('order').addEventListener(ev,()=>{if(ic)return;ic=true;if(window.fbq)fbq('track','InitiateCheckout',{value:CFG.price+CFG.shipHome,currency:'DZD',content_name:'المرشد المعين',num_items:qty})}))}
 setTimeout(()=>{if(direct===false)loadGoogle()},1500);
 
-$('pledge').addEventListener('change',e=>{if(e.target.checked){e.target.parentNode.removeAttribute('aria-invalid');$('msg').textContent=''}});
 f.addEventListener('submit',e=>{
   e.preventDefault();
   if(direct!==true)return useGoogle();
@@ -336,7 +328,6 @@ f.addEventListener('submit',e=>{
   if(!/^0[567]\d{8}$/.test(tel))return bad(f.tel,'رقم الهاتف لازم 10 أرقام ويبدا بـ 05 / 06 / 07');
   if(!wSel.value)return bad(wSel,'اختر الولاية');
   if(!cSel.value)return bad(cSel,'اختر البلدية');
-  if(!f.pledge.checked){const pl=$('pledge').parentNode;msg.textContent='علّم على «أتعهد باستلام المصحف» باش تكمل';pl.setAttribute('aria-invalid','true');pl.scrollIntoView({behavior:'smooth',block:'center'});return}
   const o={website:f.website.value,name:f.name.value,tel,wilaya:wSel.value,commune:cSel.value,adresse:desk()?'':f.adresse.value,
     desk:desk(),edition:f.edition.value,qty,note:''};
   const go=$('go'),tot=(qty*CFG.price+(desk()?CFG.shipDesk:CFG.shipHome))/10;
