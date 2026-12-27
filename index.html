@@ -337,8 +337,6 @@ f.addEventListener('submit',e=>{
   const go=$('go'),tot=(qty*CFG.price+(desk()?CFG.shipDesk:CFG.shipHome))/10;
   const fail=tx=>{document.body.classList.remove('sent');go.disabled=false;msg.textContent=tx;$('order').scrollIntoView({behavior:'smooth'})};
   go.disabled=true;$('dTot').textContent='المجموع هو '+tot+' ألف';document.body.classList.add('sent');scrollTo(0,0);
-  // يفيّق تطبيق الطلبيات، بلا حتى معلومة على الزبون
-  fetch('https://ntfy.sh/tasshil-orders-10e35a370cae45f5a91b',{method:'POST',mode:'no-cors',keepalive:true,body:'1'}).catch(()=>{});
   fetch(ORDER_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})
   .then(x=>x.json()).then(r=>{
     if(!r||!r.ok)return fail((r&&r.msg)||'وقع مشكل، عاود جرب');
